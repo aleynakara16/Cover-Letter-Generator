@@ -2,10 +2,19 @@ import { NextRequest } from "next/server";
 import { getAIClient, AI_MODEL } from "@/lib/ai/client";
 import { buildCoverLetterPrompt } from "@/lib/prompts/cover-letter";
 import { coverLetterSchema } from "@/lib/schemas";
+import { isRateLimited } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
 export async function POST(request: NextRequest) {
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  if (isRateLimited(ip)) {
+    return new Response(
+      JSON.stringify({ error: "Too many requests. Please wait a minute and try again." }),
+      { status: 429, headers: { "Content-Type": "application/json" } }
+    );
+  }
+
   const client = getAIClient();
   if (!client) {
     return new Response(

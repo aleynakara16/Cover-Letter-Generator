@@ -13,9 +13,7 @@ export default function LandingPage() {
       <Navbar />
       <main className="flex-1">
         <Hero />
-        <Features />
         <HowItWorks />
-        <Testimonials />
         <Faq />
         <Cta />
       </main>
