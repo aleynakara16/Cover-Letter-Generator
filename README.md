@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+> ⚠️ **Not:** Bu proje bir yapay zeka (Claude) tarafından, kullanıcının yönlendirmeleriyle geliştirilmiştir.
 
-## Getting Started
+# easyCover — Cover Letter Generator
 
-First, run the development server:
+easyCover, iş başvurularınız için yapay zeka ile **kişiye özel, hazır gönderilebilir ön yazı (cover letter)** oluşturan basit bir web uygulamasıdır.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+İş ilanını ve özgeçmişinizi (CV) verirsiniz, easyCover ikisini birbirine bağlayarak size özel bir ön yazı yazar.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Neler Yapabilirsiniz?
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- İş ilanını yapıştırın
+- Özgeçmişinizi yapıştırın **veya PDF olarak yükleyin** (sistem PDF içindeki metni otomatik okur)
+- 4 farklı tondan birini seçin: **Profesyonel, Startup, Samimi, Kendinden Emin**
+- "Generate" butonuna basın — ön yazı ekranda gerçek zamanlı olarak yazılır
+- Beğendiğiniz sonucu **kopyalayın**, **PDF olarak indirin** veya **yeniden oluşturun**
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Hesap oluşturmaya, giriş yapmaya gerek yoktur. Uygulama tamamen ücretsiz çalışacak şekilde ayarlanmıştır (Google Gemini'nin ücretsiz API kotasını kullanır).
 
-## Learn More
+## Nasıl Çalıştırılır?
 
-To learn more about Next.js, take a look at the following resources:
+1. Bağımlılıkları yükleyin:
+   ```bash
+   npm install
+   ```
+2. `.env.example` dosyasını `.env` (veya `.env.local`) olarak kopyalayın ve içine ücretsiz bir Gemini API anahtarı ekleyin:
+   - Anahtarı şuradan alabilirsiniz: https://aistudio.google.com/apikey
+   - Aldığınız anahtarı `GEMINI_API_KEY=` satırına yapıştırın
+3. Geliştirme sunucusunu başlatın:
+   ```bash
+   npm run dev
+   ```
+4. Tarayıcıda [http://localhost:3000](http://localhost:3000) adresini açın.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Ana sayfadaki **"Open Dashboard"** veya **"Start Free"** butonuna tıklayarak doğrudan uygulamayı kullanmaya başlayabilirsiniz.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Bilinmesi Gerekenler
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Ücretsiz Gemini API kotasının dakika/gün başına istek limitleri vardır. Çok sık art arda deneme yaparsanız kısa süreliğine hata alabilirsiniz — bu durumda birkaç saniye bekleyip **"Retry"** butonuna basmanız yeterlidir.
+- Girdiğiniz iş ilanı ve özgeçmiş bilgileri bir hesapta saklanmaz; yalnızca ön yazı oluşturmak için kullanılır.
