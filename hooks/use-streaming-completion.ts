@@ -53,6 +53,18 @@ export function useStreamingCompletion({
           setContent(full);
         }
 
+        const trailing = decoder.decode();
+        if (trailing) {
+          full += trailing;
+          setContent(full);
+        }
+
+        if (!full.trim()) {
+          throw new Error(
+            "No cover letter text was returned. Please try again."
+          );
+        }
+
         onComplete?.(full);
       } catch (err) {
         if ((err as Error).name === "AbortError") return;
@@ -63,6 +75,11 @@ export function useStreamingCompletion({
     },
     [endpoint, onComplete]
   );
+
+  const stop = useCallback(() => {
+    abortRef.current?.abort();
+    setIsStreaming(false);
+  }, []);
 
   const retry = useCallback(() => {
     if (lastPayload.current) run(lastPayload.current);
@@ -75,5 +92,5 @@ export function useStreamingCompletion({
     setIsStreaming(false);
   }, []);
 
-  return { content, isStreaming, error, run, retry, reset };
+  return { content, setContent, isStreaming, error, run, stop, retry, reset };
 }

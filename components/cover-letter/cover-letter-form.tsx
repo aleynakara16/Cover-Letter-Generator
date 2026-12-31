@@ -9,7 +9,12 @@ import { Kbd } from "@/components/shared/kbd";
 import { LabeledTextarea } from "@/components/shared/labeled-textarea";
 import { ToneSelector } from "@/components/cover-letter/tone-selector";
 import { ResumeUpload } from "@/components/cover-letter/resume-upload";
-import { coverLetterSchema, type CoverLetterFormValues } from "@/lib/schemas";
+import {
+  coverLetterSchema,
+  JOB_DESCRIPTION_MAX_LENGTH,
+  RESUME_MAX_LENGTH,
+  type CoverLetterFormValues,
+} from "@/lib/schemas";
 
 interface CoverLetterFormProps {
   onSubmit: (values: CoverLetterFormValues) => void;
@@ -59,7 +64,7 @@ export function CoverLetterForm({ onSubmit, isSubmitting }: CoverLetterFormProps
                   value={field.value}
                   onChange={field.onChange}
                   minHeight={140}
-                  maxLength={6000}
+                  maxLength={JOB_DESCRIPTION_MAX_LENGTH}
                 />
               )}
             />
@@ -82,7 +87,7 @@ export function CoverLetterForm({ onSubmit, isSubmitting }: CoverLetterFormProps
                   value={field.value}
                   onChange={field.onChange}
                   minHeight={140}
-                  maxLength={20000}
+                  maxLength={RESUME_MAX_LENGTH}
                   action={
                     <ResumeUpload
                       onExtracted={(text) =>

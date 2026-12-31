@@ -1,39 +1,60 @@
-> ⚠️ **Not:** Bu proje bir yapay zeka (Claude) tarafından, kullanıcının yönlendirmeleriyle geliştirilmiştir.
+# easyCover — AI Cover Letter Generator
 
-# easyCover — Cover Letter Generator
+easyCover is a Next.js web application that generates **concise, tailored, ready-to-send cover letters** from a job description and your resume using the official **Google Gemini API (`@google/genai`)**.
 
-easyCover, iş başvurularınız için yapay zeka ile **kişiye özel, hazır gönderilebilir ön yazı (cover letter)** oluşturan basit bir web uygulamasıdır.
+Each user brings their own `GOOGLE_GENERATIVE_AI_API_KEY`, with no account creation or database required.
 
-İş ilanını ve özgeçmişinizi (CV) verirsiniz, easyCover ikisini birbirine bağlayarak size özel bir ön yazı yazar.
+## Features
 
-## Neler Yapabilirsiniz?
+- **Google Gemini Streaming (`@google/genai`)**: Uses the Interactions API with real-time token streaming, abort/stop controls, and `store: false` for privacy.
+- **Client-Side PDF Resume Import**: Paste your resume or upload a PDF (text is extracted locally in the browser with `pdfjs-dist`).
+- **4 Writing Tones**: Choose between **Professional**, **Startup**, **Friendly**, and **Confident**.
+- **Automatic Language Matching**: Generates the cover letter in the same language as the job description.
+- **Editable Output & Export**: Edit the generated cover letter directly in the UI, copy to clipboard, or download as PDF (with full Unicode / Turkish character support).
+- **Production-Ready API**: Zod min/max validation, prompt-injection delimiters, sliding-window rate limiting with standard headers, security headers, and `/api/health` endpoint.
 
-- İş ilanını yapıştırın
-- Özgeçmişinizi yapıştırın **veya PDF olarak yükleyin** (sistem PDF içindeki metni otomatik okur)
-- 4 farklı tondan birini seçin: **Profesyonel, Startup, Samimi, Kendinden Emin**
-- "Generate" butonuna basın — ön yazı ekranda gerçek zamanlı olarak yazılır
-- Beğendiğiniz sonucu **kopyalayın**, **PDF olarak indirin** veya **yeniden oluşturun**
+## Tech Stack
 
-Hesap oluşturmaya, giriş yapmaya gerek yoktur. Uygulama tamamen ücretsiz çalışacak şekilde ayarlanmıştır (Google Gemini'nin ücretsiz API kotasını kullanır).
+- **Framework**: Next.js 16 (App Router) + React 19 + TypeScript
+- **AI SDK**: `@google/genai` (default model: `gemini-helium`)
+- **UI**: Tailwind CSS v4, shadcn/ui, Lucide Icons, Framer Motion, Sonner
+- **Validation & Forms**: Zod + React Hook Form
+- **PDF**: `pdfjs-dist` (import) & `jspdf` + Unicode print fallback (export)
 
-## Nasıl Çalıştırılır?
+## Getting Started
 
-1. Bağımlılıkları yükleyin:
+1. **Install dependencies:**
    ```bash
    npm install
    ```
-2. `.env.example` dosyasını `.env` (veya `.env.local`) olarak kopyalayın ve içine ücretsiz bir Gemini API anahtarı ekleyin:
-   - Anahtarı şuradan alabilirsiniz: https://aistudio.google.com/apikey
-   - Aldığınız anahtarı `GEMINI_API_KEY=` satırına yapıştırın
-3. Geliştirme sunucusunu başlatın:
+
+2. **Configure your Gemini API key:**
+   Copy `.env.example` to `.env.local` and add your own key from [Google AI Studio](https://aistudio.google.com/apikey):
+   ```bash
+   cp .env.example .env.local
+   ```
+   ```env
+   GOOGLE_GENERATIVE_AI_API_KEY=your_api_key_here
+   ```
+   *(Optional)* You can override the model with `GEMINI_MODEL` and set `NEXT_PUBLIC_SITE_URL` for production metadata/sitemap URLs.
+
+3. **Run the development server:**
    ```bash
    npm run dev
    ```
-4. Tarayıcıda [http://localhost:3000](http://localhost:3000) adresini açın.
 
-Ana sayfadaki **"Open Dashboard"** veya **"Start Free"** butonuna tıklayarak doğrudan uygulamayı kullanmaya başlayabilirsiniz.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser and click **Open Dashboard** (or go directly to `/dashboard`).
 
-## Bilinmesi Gerekenler
+## Scripts
 
-- Ücretsiz Gemini API kotasının dakika/gün başına istek limitleri vardır. Çok sık art arda deneme yaparsanız kısa süreliğine hata alabilirsiniz — bu durumda birkaç saniye bekleyip **"Retry"** butonuna basmanız yeterlidir.
-- Girdiğiniz iş ilanı ve özgeçmiş bilgileri bir hesapta saklanmaz; yalnızca ön yazı oluşturmak için kullanılır.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run build` | Create a production build |
+| `npm run start` | Start the production server |
+| `npm run lint` | Run ESLint |
+
+## API Endpoints
+
+- `POST /api/cover-letter` — Streams a tailored cover letter for `{ jobDescription, resume, tone }`.
+- `GET /api/health` — Returns service status, whether an API key is configured, and the active model name.

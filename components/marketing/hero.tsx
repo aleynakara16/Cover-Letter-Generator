@@ -31,7 +31,7 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.05 }}
           className="text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-6xl"
         >
-          AI-powered job application assistant.
+          Tailored cover letters in seconds.
         </motion.h1>
 
         <motion.p
@@ -40,8 +40,9 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="mt-6 max-w-2xl text-balance text-lg leading-relaxed text-muted-foreground sm:text-xl"
         >
-          Generate tailored cover letters, optimize your resume and increase
-          your interview chances — all inside one beautiful interface.
+          Paste a job description and your resume — or upload a PDF — to
+          generate a grounded, ready-to-send cover letter powered by Google
+          Gemini.
         </motion.p>
 
         <motion.div

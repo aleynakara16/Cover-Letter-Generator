@@ -22,17 +22,17 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "easyCover — Land your next job faster with AI",
+    default: "easyCover — Tailored AI Cover Letter Generator",
     template: "%s · easyCover",
   },
   description:
-    "easyCover helps job seekers tailor every application with AI-generated cover letters, ATS scoring, resume optimization, and interview prep — all in one beautiful interface.",
+    "Generate concise, tailored, ready-to-send cover letters from your resume and any job description using Google Gemini — with PDF import, live streaming, and instant PDF export.",
   keywords: [
     "AI cover letter generator",
-    "ATS resume checker",
-    "resume optimizer",
-    "interview prep AI",
+    "cover letter builder",
+    "Gemini AI cover letter",
     "job application assistant",
+    "resume to cover letter",
   ],
   authors: [{ name: "easyCover" }],
   icons: {
@@ -40,18 +40,18 @@ export const metadata: Metadata = {
     apple: "/apple-icon",
   },
   openGraph: {
-    title: "easyCover — Land your next job faster with AI",
+    title: "easyCover — Tailored AI Cover Letter Generator",
     description:
-      "Generate tailored cover letters, optimize your resume and increase your interview chances.",
+      "Paste a job description and your resume to generate a tailored, ready-to-send cover letter in seconds.",
     url: siteUrl,
     siteName: "easyCover",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "easyCover — Land your next job faster with AI",
+    title: "easyCover — Tailored AI Cover Letter Generator",
     description:
-      "Generate tailored cover letters, optimize your resume and increase your interview chances.",
+      "Paste a job description and your resume to generate a tailored, ready-to-send cover letter in seconds.",
   },
 };
 

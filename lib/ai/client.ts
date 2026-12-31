@@ -1,19 +1,36 @@
-import OpenAI from "openai";
+import { GoogleGenAI } from "@google/genai";
 
-// Google's Gemini API exposes an OpenAI-compatible endpoint, so the
-// `openai` SDK can talk to it directly by pointing baseURL here.
-// Free API keys are available at https://aistudio.google.com/apikey
-const GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/";
+// Users supply their own Google Gemini API key via GOOGLE_GENERATIVE_AI_API_KEY
+// (or GEMINI_API_KEY as a fallback). Keys can be created at https://aistudio.google.com/apikey
+export const AI_MODEL = process.env.GEMINI_MODEL?.trim() || "gemini-helium";
 
-export const AI_MODEL = process.env.GEMINI_MODEL ?? "gemini-flash-latest";
+const REQUEST_TIMEOUT_MS = 60_000;
 
-let cachedClient: OpenAI | null = null;
+let cachedClient: GoogleGenAI | null = null;
+let cachedApiKey: string | null = null;
 
-export function getAIClient(): OpenAI | null {
-  const apiKey = process.env.GEMINI_API_KEY;
+function resolveApiKey(): string | null {
+  const key =
+    process.env.GOOGLE_GENERATIVE_AI_API_KEY?.trim() ||
+    process.env.GEMINI_API_KEY?.trim();
+  return key ? key : null;
+}
+
+export function isAIConfigured(): boolean {
+  return resolveApiKey() !== null;
+}
+
+export function getAIClient(): GoogleGenAI | null {
+  const apiKey = resolveApiKey();
   if (!apiKey) return null;
-  if (!cachedClient) {
-    cachedClient = new OpenAI({ apiKey, baseURL: GEMINI_BASE_URL });
+
+  if (!cachedClient || cachedApiKey !== apiKey) {
+    cachedClient = new GoogleGenAI({
+      apiKey,
+      httpOptions: { timeout: REQUEST_TIMEOUT_MS },
+    });
+    cachedApiKey = apiKey;
   }
+
   return cachedClient;
 }

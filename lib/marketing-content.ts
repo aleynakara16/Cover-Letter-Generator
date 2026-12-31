@@ -1,10 +1,10 @@
 import {
   FileText,
-  Target,
-  Wand2,
-  MessagesSquare,
-  ListChecks,
-  Sparkles,
+  FileUp,
+  Sliders,
+  Zap,
+  Download,
+  ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
 
@@ -17,39 +17,39 @@ export interface Feature {
 export const FEATURES: Feature[] = [
   {
     icon: FileText,
-    title: "AI Cover Letters",
+    title: "Tailored AI Cover Letters",
     description:
-      "Generate a tailored, ready-to-send cover letter from your resume and any job description in seconds.",
+      "Connects your real resume achievements directly to the job description without inventing experience.",
   },
   {
-    icon: Target,
-    title: "ATS Match Score",
+    icon: FileUp,
+    title: "Client-Side PDF Resume Import",
     description:
-      "See exactly how your resume scores against a job description the way applicant tracking systems do.",
+      "Upload your PDF resume and extract text directly in the browser — or paste plain text anytime.",
   },
   {
-    icon: ListChecks,
-    title: "Missing Keywords",
+    icon: Sliders,
+    title: "Four Distinct Tones",
     description:
-      "Instantly surface the skills and keywords recruiters expect that your resume is missing.",
+      "Switch between Professional, Startup, Friendly, and Confident to match the company culture.",
   },
   {
-    icon: Wand2,
-    title: "Resume Bullet Optimizer",
+    icon: Zap,
+    title: "Real-Time Streaming",
     description:
-      "Turn flat, task-based bullet points into achievement-focused, ATS-optimized lines.",
+      "Powered by Google Gemini with live token streaming, instant stop controls, and one-click regeneration.",
   },
   {
-    icon: MessagesSquare,
-    title: "Interview Prep",
+    icon: Download,
+    title: "Edit, Copy & Export PDF",
     description:
-      "Get likely technical, behavioral, and HR questions with suggested answers built for the role.",
+      "Fine-tune the generated letter right in the editor, copy with one click, or export cleanly to PDF.",
   },
   {
-    icon: Sparkles,
-    title: "One Unified Workspace",
+    icon: ShieldCheck,
+    title: "No Account Required",
     description:
-      "Every step of your application — writing, scoring, optimizing, prepping — lives in one interface.",
+      "No sign-up, no database storage, and no tracking. Your resume is only used to generate your letter.",
   },
 ];
 
@@ -62,21 +62,21 @@ export interface Step {
 export const HOW_IT_WORKS: Step[] = [
   {
     step: "01",
-    title: "Paste your resume & the job description",
+    title: "Add the job description & your resume",
     description:
-      "Drop in your existing resume and the job posting you're applying to. No uploads, no formatting headaches.",
+      "Paste the job posting and either paste your resume text or upload your PDF resume directly in the browser.",
   },
   {
     step: "02",
-    title: "Pick a tool and a tone",
+    title: "Choose a tone that fits the role",
     description:
-      "Choose cover letter, ATS analysis, bullet optimization, or interview prep — and a tone that matches you.",
+      "Pick Professional, Startup, Friendly, or Confident so the letter matches both your voice and the company.",
   },
   {
     step: "03",
-    title: "Get a polished result instantly",
+    title: "Edit, copy, or download as PDF",
     description:
-      "Watch your output stream in real time, then copy, download, or refine it until it's ready to send.",
+      "Watch your cover letter stream in real time, make any quick tweaks, then copy or export it ready to send.",
   },
 ];
 
@@ -97,14 +97,14 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      "The ATS analyzer told me exactly which keywords I was missing. My callback rate roughly doubled after I applied the fixes.",
+      "Uploading my PDF resume and switching between Professional and Startup tones saved me hours across twenty applications.",
     name: "Marcus Chen",
     role: "Data Analyst",
     initials: "MC",
   },
   {
     quote:
-      "Interview prep with tailored questions for the actual JD felt like having a recruiter friend walk me through it beforehand.",
+      "Clean, fast, and doesn't make up fake metrics. I just tweak a sentence or two and export straight to PDF.",
     name: "Sofia Ramirez",
     role: "Backend Engineer",
     initials: "SR",
@@ -118,24 +118,24 @@ export interface FaqItem {
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: "Is easyCover really free?",
+    question: "Is easyCover free to use?",
     answer:
-      "Yes. Every tool is free to use, with no account, sign-up, or credit card required — just open the dashboard and start.",
+      "Yes. easyCover is open source and requires no account or sign-up. When self-hosting, you simply configure your own Google Gemini API key.",
   },
   {
     question: "Does easyCover store my resume or job descriptions?",
     answer:
-      "Your generations are stored locally in your own browser's history so you can revisit them. Nothing is uploaded to an account or shared with third parties.",
+      "No. easyCover has no database or user accounts. Your input is sent only to the Gemini API to generate your cover letter (with server-side interaction storage disabled) and is never saved by the app.",
   },
   {
     question: "Will the AI make up experience I don't have?",
     answer:
-      "No. easyCover is instructed to only use information present in your resume. It won't fabricate employers, titles, or metrics.",
+      "No. easyCover is instructed to only use information present in your resume and never fabricate employers, titles, dates, or metrics.",
   },
   {
-    question: "Can I use easyCover for any industry?",
+    question: "Can I use easyCover in languages other than English?",
     answer:
-      "Yes. Every tool adapts to the job description you provide, whether you're applying for engineering, design, sales, or operations roles.",
+      "Yes. The cover letter is automatically written in the same language as the job description you provide, and PDF export supports full Unicode characters.",
   },
   {
     question: "What's the difference between the tones?",

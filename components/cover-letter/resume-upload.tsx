@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { FileUp, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { extractTextFromPdf } from "@/lib/pdf-extract";
+import { RESUME_MAX_LENGTH } from "@/lib/schemas";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
@@ -18,7 +19,11 @@ export function ResumeUpload({ onExtracted }: ResumeUploadProps) {
   const [fileName, setFileName] = useState<string | null>(null);
 
   const handleFile = async (file: File) => {
-    if (file.type !== "application/pdf") {
+    const isPdf =
+      file.type === "application/pdf" ||
+      file.name.toLowerCase().endsWith(".pdf");
+
+    if (!isPdf) {
       toast.error("Please upload a PDF file.");
       return;
     }
@@ -29,16 +34,26 @@ export function ResumeUpload({ onExtracted }: ResumeUploadProps) {
 
     setIsParsing(true);
     try {
-      const text = await extractTextFromPdf(file);
-      if (!text) {
+      const rawText = await extractTextFromPdf(file);
+      if (!rawText) {
         toast.error(
           "Couldn't find readable text in that PDF. It may be a scanned image — try pasting your resume text instead."
         );
         return;
       }
+
+      const wasTruncated = rawText.length > RESUME_MAX_LENGTH;
+      const text = wasTruncated
+        ? rawText.slice(0, RESUME_MAX_LENGTH).trim()
+        : rawText;
+
       onExtracted(text);
       setFileName(file.name);
-      toast.success("Resume imported from PDF");
+      toast.success(
+        wasTruncated
+          ? `Resume imported and trimmed to ${RESUME_MAX_LENGTH.toLocaleString()} characters`
+          : "Resume imported from PDF"
+      );
     } catch {
       toast.error(
         "Couldn't read that PDF. Try a different file, or paste your resume text instead."

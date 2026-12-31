@@ -10,10 +10,11 @@ import type { CoverLetterFormValues } from "@/lib/schemas";
 
 export default function DashboardPage() {
   const [hasSubmitted, setHasSubmitted] = useState(false);
-  const { content, isStreaming, error, run, retry } = useStreamingCompletion({
-    endpoint: "/api/cover-letter",
-    onComplete: () => toast.success("Cover letter generated"),
-  });
+  const { content, setContent, isStreaming, error, run, stop, retry } =
+    useStreamingCompletion({
+      endpoint: "/api/cover-letter",
+      onComplete: () => toast.success("Cover letter generated"),
+    });
 
   const handleSubmit = (values: CoverLetterFormValues) => {
     setHasSubmitted(true);
@@ -34,6 +35,8 @@ export default function DashboardPage() {
           isStreaming={isStreaming}
           error={error}
           hasSubmitted={hasSubmitted}
+          onContentChange={setContent}
+          onStop={stop}
           onRetry={retry}
           onRegenerate={retry}
         />
